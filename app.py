@@ -7,11 +7,17 @@ app = Flask(__name__)
 #  Se reinicia cada vez que reinicias Flask
 # ──────────────────────────────────────────
 productos = [
-    {"id": 1, "nombre": "Leche",   "cantidad": 50, "precio": 1.20},
-    {"id": 2, "nombre": "Pan",     "cantidad": 30, "precio": 0.80},
-    {"id": 3, "nombre": "Arroz",   "cantidad": 20, "precio": 0.90},
+  {"id": 1, "nombre": "Cuaderno", "cantidad": 50, "precio": 2.50, "marca": "Marca A"},
+  {"id": 2, "nombre": "Lapiz HB", "cantidad": 100, "precio": 0.30, "marca": "Marca B"},
+  {"id": 3, "nombre": "Borrador", "cantidad": 80, "precio": 0.50, "marca": "Marca C"},
+
+  {"id": 4, "nombre": "Regla 30cm", "cantidad": 60, "precio": 0.75, "marca": "Marca D"},
+  {"id": 5, "nombre": "Sacapuntas", "cantidad": 90, "precio": 0.40, "marca": "Marca E"},
+  {"id": 6, "nombre": "Marcadores", "cantidad": 40, "precio": 1.20, "marca": "Marca F"},
+  {"id": 7, "nombre": "Tijeras", "cantidad": 35, "precio": 1.80, "marca": "Marca G"},
+  {"id": 8, "nombre": "Pegamento en barra", "cantidad": 70, "precio": 1.10, "marca": "Marca H"}
 ]
-siguiente_id = 4
+siguiente_id = 9
 
 
 # ── READ ──────────────────────────────────
@@ -29,6 +35,7 @@ def agregar():
         "nombre":   request.form["nombre"],
         "cantidad": int(request.form["cantidad"]),
         "precio":   float(request.form["precio"]),
+        "marca":   request.form["marca"]
     })
     siguiente_id += 1
     return redirect(url_for("index"))

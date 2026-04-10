@@ -78,6 +78,11 @@
             >
           </div>
 
+          <div class="col-md-3">
+            <label class="form-label fw-semibold">Marca</label>
+            <input type="text" name="marca" class="form-control" placeholder="Ej: Norma" required>
+          </div>
+
           <div class="col-md-2">
             <button type="submit" class="btn btn-success w-100">
               <i class="bi bi-plus-circle me-1"></i> Agregar
@@ -107,6 +112,7 @@
               <th>Nombre</th>
               <th>Cantidad</th>
               <th>Precio</th>
+              <th>Marca</th>
               <th>Acciones</th>
             </tr>
           </thead>
@@ -121,6 +127,7 @@
                 <td class="fw-semibold">{{ p.nombre }}</td>
                 <td>{{ p.cantidad }}</td>
                 <td>${{ "%.2f" | format(p.precio) }}</td>
+                <td>{{ p.marca }}</td>
                 <td>
 
                   <!-- ── U — Botón Editar (abre fila de edición) ── -->
@@ -140,7 +147,16 @@
 
                 </td>
               </tr>
+              {% set total = namespace(valor=0) %}
 
+                {% for p in productos %}
+                {% set total.valor = total.valor + (p.precio * p.cantidad) %}
+              {% endfor %}
+              <tr class="table-primary fw-bold">
+                    <td colspan="3">VALOR TOTAL DEL INVENTARIO</td>
+                    <td>${{ "%.2f" | format(total.valor) }}</td>
+                    <td></td>
+                </tr>  
               <!-- Fila de edición (oculta por defecto) -->
               <tr id="edicion-{{ p.id }}" class="table-warning" style="display:none;">
                 <td colspan="5">
