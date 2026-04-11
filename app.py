@@ -7,15 +7,14 @@ app = Flask(__name__)
 #  Se reinicia cada vez que reinicias Flask
 # ──────────────────────────────────────────
 productos = [
-  {"id": 1, "nombre": "Cuaderno", "cantidad": 50, "precio": 2.50, "marca": "Marca A"},
-  {"id": 2, "nombre": "Lapiz HB", "cantidad": 100, "precio": 0.30, "marca": "Marca B"},
-  {"id": 3, "nombre": "Borrador", "cantidad": 80, "precio": 0.50, "marca": "Marca C"},
-
-  {"id": 4, "nombre": "Regla 30cm", "cantidad": 60, "precio": 0.75, "marca": "Marca D"},
-  {"id": 5, "nombre": "Sacapuntas", "cantidad": 90, "precio": 0.40, "marca": "Marca E"},
-  {"id": 6, "nombre": "Marcadores", "cantidad": 40, "precio": 1.20, "marca": "Marca F"},
-  {"id": 7, "nombre": "Tijeras", "cantidad": 35, "precio": 1.80, "marca": "Marca G"},
-  {"id": 8, "nombre": "Pegamento en barra", "cantidad": 70, "precio": 1.10, "marca": "Marca H"}
+  {"id": 1, "nombre": "Cuaderno", "cantidad": 50, "precio": 2.50, "marca": "Norma"},
+  {"id": 2, "nombre": "Lapiz HB", "cantidad": 100, "precio": 0.30, "marca": "Faber-Castell"},
+  {"id": 3, "nombre": "Borrador", "cantidad": 80, "precio": 0.50, "marca": "Pelikan"},
+  {"id": 4, "nombre": "Tijeras", "cantidad": 60, "precio": 0.75, "marca": "Norma"},
+  {"id": 5, "nombre": "Marcadores", "cantidad": 90, "precio": 0.40, "marca": "Sharpie"},
+  {"id": 6, "nombre": "Pegante", "cantidad": 40, "precio": 1.20, "marca": "Colbón"},
+  {"id": 7, "nombre": "Colores", "cantidad": 35, "precio": 1.80, "marca": "Prismacolor"},
+  {"id": 8, "nombre": "Calculadora", "cantidad": 70, "precio": 1.10, "marca": "Casio"}
 ]
 siguiente_id = 9
 
